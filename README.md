@@ -90,7 +90,7 @@ The live app renders the same layout with honest data states:
 
 ---
 
-## Technology stack
+## Tech Stack
 
 | Category          | Choices                                                                                                                          |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -146,7 +146,7 @@ Key rules encoded in the code:
 
 ---
 
-## Development setup
+## Getting Started
 
 **Requirements:** Node.js 22.12+ (verified with Node.js 24).
 
@@ -162,7 +162,7 @@ npm run build     # production bundle (disconnected telemetry)
 npm run preview   # serve the production bundle
 ```
 
-### Verification
+### Validation
 
 ```sh
 npm run format            # Prettier write (src, tests, config, index.html)
@@ -233,7 +233,7 @@ Ordered priorities, not committed dates:
 
 ---
 
-## License & contact
+## License and Contact
 
 No `LICENSE` file has been published yet; until one is added, all rights are reserved by the author.
 

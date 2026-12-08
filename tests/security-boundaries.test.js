@@ -198,22 +198,26 @@ test("HTML escaping neutralizes script/style injection in interpolated strings",
   assert.doesNotMatch(escaped, /<|>|"|'/);
 });
 
-test("production CSP and dev CSP are present (weaknesses documented separately)", () => {
-  const csp = tauriConfig.app.security.csp;
-  const devCsp = tauriConfig.app.security.devCsp;
+test("production CSP allows local IPC and excludes development relaxations", () => {
+  const { csp, devCsp } = tauriConfig.app.security;
+  const connectSources = csp
+    .split(";")
+    .map((directive) => directive.trim().split(/\s+/))
+    .find(([name]) => name === "connect-src")
+    ?.slice(1);
+
   assert.match(csp, /default-src 'self'/);
-  assert.match(csp, /connect-src 'self' ipc: http:\/\/ipc\.localhost/);
+  for (const source of ["'self'", "ipc:", "http://ipc.localhost"]) {
+    assert.ok(
+      connectSources?.includes(source),
+      `Missing connect-src source ${source}`,
+    );
+  }
   assert.match(csp, /img-src 'self'/);
-  assert.match(csp, /style-src 'self' 'unsafe-inline'/);
+  assert.match(csp, /style-src 'self'(?:\s|;|$)/);
   assert.match(devCsp, /script-src 'self' 'unsafe-eval'/);
-  // Evidence for the security review: production connect-src is broader than local-only IPC.
-  // The bare scheme sources (`http:` / `https:`) allow outbound connections to any remote origin.
-  const connectSrc = csp.match(/connect-src[^;]*/)?.[0] ?? "";
-  assert.match(connectSrc, /(^|\s)http:(\s|$)/);
-  assert.match(connectSrc, /(^|\s)https:(\s|$)/);
-  // Documented weakness: style-src allows unsafe-inline (no nonce/hash).
-  assert.match(csp, /style-src[^;]*'unsafe-inline'/);
-  // Dev-only relaxation stays isolated to devCsp.
+  assert.match(devCsp, /(?:^|\s)http:\/\/127\.0\.0\.1:5173(?:\s|;|$)/);
+  assert.match(devCsp, /(?:^|\s)ws:\/\/127\.0\.0\.1:5173(?:\s|;|$)/);
   assert.doesNotMatch(csp, /unsafe-eval/);
   assert.doesNotMatch(csp, /127\.0\.0\.1:5173/);
 });

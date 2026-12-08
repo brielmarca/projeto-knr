@@ -7,6 +7,7 @@ Scope: Tauri desktop boundaries, frontend IPC validation/escaping, and CSP/confi
 - `src-tauri/tauri.conf.json` — window/CSP/capability wiring, global Tauri API disabled, NSIS current-user install.
 - `src-tauri/capabilities/memory-snapshot.json` — explicit local main-window capability.
 - `src-tauri/build.rs`, `src-tauri/src/main.rs`, `src-tauri/src/commands.rs`, `src-tauri/src/ipc_tests.rs` — command registration, argument-free handlers, stable structured errors.
+- `native/src/power/transaction.rs` — native power transaction `apply` and `restore` functions.
 - `src/data/memory-ipc.js`, `src/data/service-ipc.js`, `src/data/state.js` — Tauri-only invocation, timeout, schema/allowlist validation, fail-closed UI state.
 - `contracts/system-snapshot.ts` — strict snapshot schema (integer/finite/range/consistency checks, `strict()` objects).
 - `src/ui.js`, `src/components/dashboard.js`, `src/interactions.js` — HTML escaping for dynamic strings.
@@ -46,4 +47,4 @@ Scope: Tauri desktop boundaries, frontend IPC validation/escaping, and CSP/confi
 - No claim that Windows runtime IPC denial, CSP enforcement, or installer behavior was tested.
 - No claim of malware scanning, dependency vulnerability scanning, or supply-chain audit.
 - No production policy/config changes were applied.
-- No mutation/optimization engine exists; review confirms absence, not safety of future privileged features.
+- Desktop IPC exposes only the two read-only collectors. The native power transaction implements `apply` and `restore` outside that IPC surface. Native rollback on Windows remains unverified.

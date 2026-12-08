@@ -1,6 +1,6 @@
 # Flavor Boost — competitive gaming roadmap
 
-Status: **design only**. No optimizer, network relay, route steering, live FPS measurement, anticheat integration, or game-specific automation is implemented by this document.
+Status: **design only** except the read-only name-match candidate detection described below. No optimizer, network relay, route steering, live FPS measurement, anticheat integration, or game-specific automation is implemented by this document.
 
 ## Principles
 - Keep the existing read-only Tauri snapshot and truthful disconnected UI until a feature has a real data source.
@@ -24,7 +24,7 @@ Process name alone is insufficient to prove game identity; validate executable l
 
 ### 1. Discovery and read-only diagnostics
 - Record Windows version, CPU, GPU, RAM, disk and relevant network adapter information using native Windows APIs.
-- Check active game process against a reviewed allowlist, without opening or injecting protected process memory.
+- Check active game process against a reviewed allowlist, without opening or injecting protected process memory. Candidate name detection is implemented for the three listed executables; it does not verify path, signer, identity, or a running match. A `verified` state is reserved for separately validated executable-identity evidence; the v1 process snapshot carries none, and ad-hoc snapshot fields cannot supply it.
 - Provide opt-in, low-frequency probes to explicitly approved targets. Use RTT, jitter and packet loss where protocols permit; distinguish ICMP/TCP measurement from actual game UDP RTT.
 - Detect local contention (interface utilization, Wi-Fi signal when available, competing processes) and explain unknown values.
 

@@ -671,6 +671,78 @@
     color: var(--text-muted);
     font-size: 12px;
   }
+  .games-panel {
+    padding: var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .games-intro {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+  }
+  .games-grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+  .games-grid > li {
+    display: flex;
+  }
+  .game-card {
+    @apply flex flex-col;
+    flex: 1;
+    padding: var(--space-3);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+  }
+  .game-card-top {
+    @apply flex items-center justify-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+  .game-card h3 {
+    margin: 0;
+  }
+  .game-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    margin-top: var(--space-1);
+  }
+  .game-card .game-executable {
+    font-family: ui-monospace, "Cascadia Mono", monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    overflow-wrap: anywhere;
+  }
+  .game-meta {
+    @apply flex items-center justify-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .game-meta strong {
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .games-note {
+    @apply flex items-start;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .games-note .icon {
+    color: var(--text-secondary);
+  }
   footer {
     @apply flex items-center;
     gap: var(--space-6);
@@ -840,6 +912,9 @@
     max-width: none;
   }
   .modules-grid {
+    grid-template-columns: 1fr;
+  }
+  .games-grid {
     grid-template-columns: 1fr;
   }
   .baseline-note {

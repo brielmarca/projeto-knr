@@ -2,6 +2,7 @@ import { topNavigation } from "./navigation.js";
 import { hardwareMetric } from "./hardware.js";
 import { systemOrb } from "./orb.js";
 import { modules, optimizationCard } from "./modules.js";
+import { gameDetectionPanel, updateGameDetection } from "./games.js";
 import { badge, icon, status, escapeHtml as e } from "../ui.js";
 import { connectionLabel, telemetryLabel } from "../data/state.js";
 
@@ -40,6 +41,7 @@ export function appShell(state) {
             <div class="modules-grid">${modules.map((module, i) => optimizationCard(module, state.results[i], mock)).join("")}</div>
           </section>
         </div>
+        ${gameDetectionPanel(state)}
       </div>
     </main>
     <footer><span>Profile: <strong>Balanced Performance</strong></span><span>Windows System Restore: <strong>${e(state.restore)}</strong></span><span class="footer-source">${e(state.memoryTelemetry ? telemetryLabel(state) : mock ? "Development preview · Mock data" : "Windows engine not connected")}</span></footer>
@@ -61,6 +63,7 @@ export function updateMemoryTelemetry(app, state) {
     const label = app.querySelector(selector);
     if (label) label.textContent = telemetryLabel(state);
   }
+  updateGameDetection(app, state);
   const connection = app.querySelector(".system-status");
   if (connection) connection.innerHTML = status(connectionLabel(state));
 }

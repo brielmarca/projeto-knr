@@ -8,7 +8,7 @@ export function topNavigation(state) {
     <nav aria-label="Main navigation">
       <a href="#home" aria-current="page">Home</a>
       <a href="#modules">Optimize</a>
-      <a href="#gaming">Gaming</a>
+      <a href="#game-detection">Gaming</a>
       <a href="#performance">Performance</a>
       <a href="#tools">Tools</a>
       <a href="#restore">Restore Center</a>

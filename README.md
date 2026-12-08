@@ -31,7 +31,7 @@
 Flavor Boost is a desktop-first dashboard UI for reviewing Windows performance work: hardware overview, diagnostic baseline, and a grid of optimization modules. This repository contains two working pieces:
 
 - **A production frontend** — vanilla JavaScript ES modules, compiled Tailwind 3, built with Vite. `screen.png` and the current product brief are the visual authority; the implementation follows them closely.
-- **A Tauri 2 desktop shell** — the same frontend packaged into a native Windows window and NSIS installer, with a validated read-only CPU, memory, and system-drive snapshot displayed at startup.
+- **A Tauri 2 desktop shell** — the same frontend packaged into a native Windows window and NSIS installer, with a validated read-only CPU, memory, system-drive, and best-effort process-name snapshot displayed at startup.
 
 Everything is designed around one rule: **missing data stays missing**. CPU, physical memory, and system-drive storage are collected in the Windows desktop app. Other hardware metrics, findings, benchmarks, and restore status remain unavailable/unknown, and applying changes stays disabled.
 
@@ -63,6 +63,7 @@ The live app renders the same layout with honest data states:
 
 **Implemented**
 
+- [x] Read-only game candidate detection from the validated process snapshot for VALORANT, Fortnite, and Counter-Strike 2 — exact name matches are labeled unverified, no active match is inferred, missing telemetry stays unavailable, and `verified` is reserved for validated identity evidence that no current source provides
 - [x] Dashboard shell matching the approved design: hardware strip, hero panel with concentric system orb, baseline card, optimization module grid
 - [x] Strict separation of mock and real data — mock fixtures are loaded only behind Vite's compile-time `DEV` branch and are excluded from production bundles
 - [x] Disconnected production telemetry: no invented measurements, health scores, benchmarks, or restore guarantees
@@ -130,6 +131,7 @@ Key rules encoded in the code:
 
 - `src/data/state.js` defines disconnected state and maps validated native CPU, memory, and system-drive snapshots. `src/data/memory-ipc.js` invokes IPC only in Tauri and validates with the shared contract; fixtures never substitute for missing data.
 - `src/data/mock.js` is development-only. Vite's compile-time `DEV` branch keeps it out of production, and browser tests assert that production never displays sample telemetry even with a `?mock=true` query parameter.
+- `src/data/game-detection.js` matches only the reviewed executable names from an available native process list. A match is a candidate; `verified` requires explicit, separately validated executable-identity evidence and cannot be produced by fields added to a snapshot entry. An active match always stays unknown, no game process is opened, and the list is not re-enumerated. The v1 snapshot has no identity evidence, so the verified badge is unreachable in the current app.
 - Dynamic text is escaped through `src/ui.js` before interpolation into trusted templates.
 - The Tauri shell grants only `collect_system_snapshot` to the local `main` window, keeps `withGlobalTauri: false`, and allows IPC through its CSP. Remote origins and other windows cannot invoke the collector.
 

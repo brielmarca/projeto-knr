@@ -1,0 +1,26 @@
+{
+  "build": {
+    "beforeDevCommand": "npm run dev -- --mode mica-preview",
+    "beforeBuildCommand": "npm run build -- --mode mica-preview"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Flaivor Boost",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 1000,
+        "minHeight": 650,
+        "resizable": true,
+        "fullscreen": false,
+        "decorations": true,
+        "center": true,
+        "transparent": true,
+        "windowEffects": {
+          "effects": ["micaLight"]
+        }
+      }
+    ]
+  }
+}

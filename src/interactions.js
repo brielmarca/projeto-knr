@@ -1,6 +1,7 @@
 import { modules } from "./components/modules.js";
 import { escapeHtml as e, badge } from "./ui.js";
 import { telemetryLabel } from "./data/state.js";
+import { setGlassMode } from "./components/liquid-glass.js";
 import { serviceCandidates, buildServicePreview } from "./data/service-plan.js";
 
 /** @param {import('./data/state.js').DashboardState} state */
@@ -201,6 +202,30 @@ export function bindInteractions(state) {
       openDialog(
         "Settings",
         `<p>Default optimization mode for this session</p><div class="mode-switch" role="group" aria-label="Default optimization mode"><button data-setting="smart" aria-pressed="${mode === "smart"}">Smart Mode</button><button data-setting="advanced" aria-pressed="${mode === "advanced"}">Advanced</button></div><p class="dialog-note">${mock ? "Development preview uses sample data." : e(telemetryLabel(state)) + "."} Preferences are kept for this session only.</p>`,
+      );
+      const glassSettings = document.createElement("fieldset");
+      glassSettings.className = "boost-review";
+      glassSettings.innerHTML =
+        '<legend>Appearance</legend><div class="mode-switch" role="group" aria-label="Glass quality"><button data-glass-mode="liquid">Liquid Glass</button><button data-glass-mode="lightweight">Lightweight</button></div><p class="dialog-note">Lightweight disables glass filters. System accessibility preferences take precedence.</p>';
+      content.append(glassSettings);
+      const syncGlass = () =>
+        glassSettings
+          .querySelectorAll("[data-glass-mode]")
+          .forEach((button) =>
+            button.setAttribute(
+              "aria-pressed",
+              String(
+                button.getAttribute("data-glass-mode") ===
+                  document.documentElement.dataset.glass,
+              ),
+            ),
+          );
+      syncGlass();
+      glassSettings.querySelectorAll("[data-glass-mode]").forEach((button) =>
+        button.addEventListener("click", () => {
+          setGlassMode(button.getAttribute("data-glass-mode"));
+          syncGlass();
+        }),
       );
       content.querySelectorAll("[data-setting]").forEach((button) =>
         button.addEventListener("click", () => {

@@ -30,3 +30,5 @@
 - The approved first purple FB monogram is `public/flaivor-logo.webp`; preserve this artwork, not the previous bolt icon. Use its violet accents on the white glass UI. Do not generate or substitute another logo.
 
 - Preserve the original FB artwork and its transparent derivative public/flaivor-logo-transparent.png. Use lavender/violet glass surfaces. Competitive Boost remains preview-only until native execution and rollback have been verified on Windows.
+
+- Flaivor Liquid Glass: preserve src/liquid-glass.css and static SVG rim filters; no continuous rendering loops, WebGL or heavy effects. Keep Lightweight mode and system accessibility fallback. See docs/LIQUID-GLASS.md before changes. Do not claim native Windows transparency is verified.

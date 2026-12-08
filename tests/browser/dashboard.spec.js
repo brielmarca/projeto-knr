@@ -190,3 +190,36 @@ test("competitive boost reviews services without changing Windows", async ({
     page.getByRole("button", { name: "Review Boost" }),
   ).toBeFocused();
 });
+
+test("Liquid Glass renders SVG refraction and supports lightweight mode", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:4173/");
+  await expect(page.locator("html")).toHaveAttribute("data-glass", "liquid");
+  await expect(
+    page.locator("#flaivor-glass-rim feDisplacementMap"),
+  ).toHaveCount(1);
+  const filter = await page
+    .locator(".topbar")
+    .evaluate((el) => getComputedStyle(el).backdropFilter);
+  expect(filter).toContain("flaivor-glass-rim");
+  const asset = await page.request.get("/glass-rim-wide.png");
+  expect(asset.ok()).toBe(true);
+  await page.getByRole("button", { name: "Settings", exact: true }).click();
+  await page.getByRole("button", { name: "Lightweight", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Lightweight", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".topbar")).toHaveCSS("backdrop-filter", "none");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-glass",
+    "lightweight",
+  );
+  await expect(page.locator(".topbar")).toHaveCSS("backdrop-filter", "none");
+});
+test("forced colors disables refraction", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/");
+  await expect(page.locator(".topbar")).toHaveCSS("backdrop-filter", "none");
+});

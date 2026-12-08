@@ -1,0 +1,141 @@
+/* Flaivor Liquid: a distinct optical control layer above readable content.
+   Original static displacement maps, no animated noise, DOM clones, or WebGL. */
+.glass-filter-defs {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+}
+body {
+  background-color: #f2edf9;
+  background-image:
+    radial-gradient(ellipse at 11% 5%, #fff 0%, transparent 44%),
+    radial-gradient(ellipse at 96% 3%, #d6b8fa 0%, transparent 48%),
+    radial-gradient(ellipse at 4% 66%, #ead6fa 0%, transparent 40%);
+}
+.topbar {
+  top: 8px;
+  margin: 8px 12px 0;
+  border: 1px solid rgb(255 255 255 / 0.98);
+  border-radius: 24px;
+  background: #f8f4fc;
+  box-shadow:
+    0 8px 26px rgb(60 25 112 / 0.12),
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px rgb(101 52 172 / 0.1);
+}
+nav a[aria-current] {
+  background: rgb(255 255 255 / 0.88);
+  border-radius: 999px;
+  box-shadow:
+    0 2px 8px rgb(83 39 145 / 0.1),
+    inset 0 0 0 1px rgb(255 255 255 / 0.9);
+  color: #49217f;
+}
+.mode-switch {
+  border-radius: 999px;
+  background: rgb(235 226 249 / 0.84);
+  box-shadow: inset 0 1px 3px rgb(64 22 115 / 0.08);
+}
+.mode-switch button {
+  border-radius: 999px;
+}
+.search-trigger,
+.icon-button,
+.system-status {
+  border-radius: 999px;
+}
+.button-primary {
+  background: linear-gradient(150deg, #7c35c9, #5121a1 65%, #4a168a);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.35),
+    0 4px 12px rgb(88 32 160 / 0.16);
+}
+dialog {
+  border-radius: 28px;
+  border: 1px solid #fff;
+  background: #fdfbff;
+  box-shadow:
+    0 22px 70px rgb(55 23 102 / 0.22),
+    inset 0 1px 2px #fff;
+}
+@supports (backdrop-filter: blur(12px)) {
+  .topbar {
+    background: rgb(252 248 255 / 0.77);
+    backdrop-filter: blur(16px) saturate(145%);
+  }
+  dialog {
+    background: rgb(253 251 255 / 0.92);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+@supports (backdrop-filter: url("#flaivor-glass-rim")) {
+  :root[data-glass="liquid"] .topbar {
+    backdrop-filter: blur(7px) saturate(145%) url("#flaivor-glass-rim");
+  }
+  :root[data-glass="liquid"] dialog {
+    backdrop-filter: blur(14px) saturate(125%) url("#flaivor-glass-panel");
+  }
+}
+:root[data-glass="lightweight"] .topbar,
+:root[data-glass="lightweight"] dialog {
+  background: #fcf9ff;
+  backdrop-filter: none;
+  box-shadow: 0 2px 8px rgb(55 23 102 / 0.08);
+}
+:root[data-glass="lightweight"] .card,
+:root[data-glass="lightweight"] .hero {
+  background: #ffffff;
+}
+:root[data-glass="lightweight"] body {
+  background-image: none;
+}
+@media (max-width: 1390px) {
+  .topbar {
+    gap: 12px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 1100px) {
+  .topbar {
+    margin-inline: 8px;
+  }
+}
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  :root[data-glass] .topbar,
+  :root[data-glass] dialog,
+  :root[data-glass] .card,
+  :root[data-glass] .hero {
+    background: #fff;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-color: var(--border-strong);
+  }
+  :root[data-glass] body {
+    background-image: none;
+  }
+}
+@media (forced-colors: active) {
+  :root[data-glass] .topbar,
+  :root[data-glass] dialog {
+    border-color: CanvasText;
+    background: Canvas;
+  }
+}
+
+/* Opt-in Windows 11 native Mica preview; the default build is opaque. */
+:root[data-native-mica="preview"][data-glass="liquid"] body {
+  background-color: rgb(241 237 248 / 0.8);
+}
+:root[data-native-mica="preview"][data-glass="lightweight"] body {
+  background-color: #f2edf9;
+}
+@media (prefers-reduced-transparency: reduce),
+  (prefers-contrast: more),
+  (forced-colors: active) {
+  :root[data-native-mica="preview"][data-glass] body {
+    background-color: #f2edf9;
+    background-image: none;
+  }
+}

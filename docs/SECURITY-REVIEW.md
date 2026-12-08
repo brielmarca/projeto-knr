@@ -21,7 +21,7 @@ Scope: Tauri desktop boundaries, frontend IPC validation/escaping, and CSP/confi
 4. **No shell/filesystem/plugin expansion in Tauri deps.** `src-tauri/Cargo.toml` has no `tauri-plugin-shell/fs/http/dialog/process` dependencies and uses `default-features = false`.
 5. **Frontend invokes fixed command names only.** `memory-ipc.js`/`service-ipc.js` call fixed command strings, gate on Tauri desktop detection, and apply timeouts.
 6. **Snapshot validation fails closed.** `collectMemoryState` parses with `systemSnapshotSchema.safeParse`; invalid payloads become a generic validation error and disconnected/unavailable UI state (no raw payload rendering).
-7. **Service inventory validation fails closed.** `parseServiceInventory` requires an exact-length array matching the fixed allowlist IDs, known states only, no extras, and no duplicates; IPC returns `null` on malformed data/errors/timeouts.
+7. **Service inventory validation fails closed.** `parseServiceInventory` requires exactly one row per allowlisted service ID and a known state for each row. It ignores unknown row fields and returns a map of service IDs to states. The IPC collector returns `null` on validation failures, invocation errors, or timeouts.
 8. **Error messages are sanitized/mapped.** Known IPC error codes map to fixed user messages; unknown errors fall back to generic text. Raw thrown values/stack details are not rendered.
 9. **Dynamic HTML interpolation is escaped.** `escapeHtml` escapes `& < > " '`. The regression test covers a script/style-breaking payload.
 

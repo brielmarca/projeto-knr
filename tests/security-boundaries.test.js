@@ -163,11 +163,22 @@ test("service inventory parsing fails closed for forged or unsafe payloads", () 
       row.id === "Fax" ? { ...row, state: "rm -rf /" } : row,
     ),
     [...valid, { id: "Fax", state: "running" }],
+    valid.map((row, index) => (index === 1 ? valid[0] : row)),
   ]) {
     assert.equal(parseServiceInventory(value), null);
   }
 
   assert.notEqual(parseServiceInventory(valid), null);
+});
+
+test("service inventory parsing ignores unknown fields on every row", () => {
+  const valid = serviceCandidates.map(({ id }) => ({ id, state: "running" }));
+  const withUnknownFields = valid.map((row) => ({ ...row, extra: true }));
+
+  assert.deepEqual(
+    parseServiceInventory(withUnknownFields),
+    new Map(valid.map(({ id, state }) => [id, state])),
+  );
 });
 
 test("service inventory IPC returns null on timeout, malformed data, or errors", async () => {

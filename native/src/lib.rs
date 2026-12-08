@@ -4,6 +4,7 @@ use chrono::{DateTime, SecondsFormat, Utc};
 use serde::Serialize;
 use std::fmt;
 
+pub mod power;
 pub mod services;
 
 mod storage;

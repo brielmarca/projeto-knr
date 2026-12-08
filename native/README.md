@@ -74,3 +74,53 @@ Run `cargo test` on Windows as well to exercise the real Win32 call. Cross-targe
 `cargo check --manifest-path native/Cargo.toml --target x86_64-pc-windows-gnu
 --all-targets` checks compilation only (requires that Rust target).
 The shared snapshot fixtures are synthetic test data, not runtime fallbacks.
+
+## Windows power inventory
+
+`krz_telemetry::power::collect_power_inventory()` reads the active scheme with
+`PowerGetActiveScheme` and releases its returned GUID with `LocalFree`.
+`PowerEnumerate` reads installed scheme GUIDs in enumeration order, with a limit
+of 128 entries and one end-of-list probe. GUIDs use lowercase canonical text.
+The calls are separate reads, so a concurrent scheme change can make the active
+GUID and the installed list reflect different moments.
+
+`GetSystemPowerStatus` reports AC state and battery presence. Unknown values
+stay unknown. Battery percentage is available only for a present battery with a
+reported value from 0 to 100. Unsupported platforms return `UnsupportedPlatform`.
+Unexpected Windows errors, invalid scheme data, and enumeration overflow return
+errors for the whole inventory. The collector is library-only and read-only.
+
+### Power-plan transaction core
+
+`power::transaction` is library policy exercised with fake adapters. Production
+power inventory remains read-only. No native setter, disk journal, IPC command
+or UI integration is present.
+
+- Apply requires consent for one nonzero, increasing transaction ID and an exact
+  prior/target scheme pair. Every OS write requires both canonical GUIDs to be
+  installed, known AC power and confirmed absence of a battery.
+- The injected journal must be explicitly provisioned and machine-local, with
+  one nonblocking exclusive lock shared across all callers and processes. Its
+  versioned, protected storage must atomically persist a pending record before
+  acknowledging it and retain the closed ID as a replay watermark. Missing,
+  corrupt or incompatible state must fail closed. A storage error can leave
+  either the old state or the new state visible after restart.
+- The OS adapter must recheck both GUIDs, active state and power eligibility at
+  the write boundary. The core independently reads back the active GUID after
+  a successful setter call. An uncertain change or failed readback retains the
+  recovery record. Apply records `Recoverable` only after the setter returns
+  success or reports that it may have written. An explicit restore for that ID
+  can reverse the change only while the exact target is active and the journal
+  acknowledges a fresh crash-durable store under the same lock.
+- A visible `Pending` record represents apply intent. If the target is active,
+  restore returns `RecoveryRequired` for manual reconciliation. This includes
+  an external change after an unacknowledged store, a crash before the setter
+  result was recorded, or a failed recovery-record store that left `Pending`
+  visible. Either open state can be durably closed as `PriorAlreadyActive`
+  after observing the exact prior GUID, even if the target was deleted or
+  power eligibility changed. A third active plan defers recovery.
+- A journal lock coordinates this application's callers. Other Windows clients
+  can change power state independently. The same observed GUID can result from
+  an external change, including after a crash between recording and setting.
+  A production adapter and journal need isolated Windows validation of races,
+  crash recovery, power eligibility and restoration before activation.

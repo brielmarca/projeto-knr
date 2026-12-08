@@ -5,8 +5,12 @@ use tauri::webview::InvokeRequest;
 use tauri::{WebviewUrl, WebviewWindow, WebviewWindowBuilder};
 
 fn request(url: &str) -> InvokeRequest {
+    request_command(url, "collect_system_snapshot")
+}
+
+fn request_command(url: &str, command: &str) -> InvokeRequest {
     InvokeRequest {
-        cmd: "collect_system_snapshot".into(),
+        cmd: command.into(),
         callback: CallbackFn(0),
         error: CallbackFn(1),
         url: url.parse().unwrap(),
@@ -70,6 +74,28 @@ fn real_handler_and_capability_allow_only_local_main_window() {
         assert_eq!(snapshot.as_object().unwrap().len(), 7);
     } else {
         assert_eq!(result, Err(json!({ "code": "UNSUPPORTED_PLATFORM" })));
+    }
+
+    let services: Value = get_ipc_response(
+        &main,
+        request_command(local_url, "collect_service_candidates"),
+    )
+    .unwrap()
+    .deserialize()
+    .unwrap();
+    if cfg!(windows) {
+        if let Some(rows) = services.as_array() {
+            assert_eq!(rows.len(), 5);
+        } else {
+            assert!(services.is_null());
+        }
+    } else {
+        assert!(services.is_null());
+    }
+    for (window, url) in [(&other, local_url), (&main, "https://example.com")] {
+        let rejection =
+            get_ipc_response(window, request_command(url, "collect_service_candidates"));
+        assert!(rejection.is_err());
     }
 
     for result in [

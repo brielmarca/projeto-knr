@@ -263,3 +263,12 @@ mod tests {
         );
     }
 }
+
+/// Fixed allowlist; read-only SCM status, no caller-controlled service names.
+#[tauri::command]
+pub async fn collect_service_candidates(
+) -> Result<Option<Vec<krz_telemetry::services::ServiceObservation>>, SnapshotError> {
+    tauri::async_runtime::spawn_blocking(krz_telemetry::services::collect_candidates)
+        .await
+        .map_err(|_| SnapshotError::CollectionTaskFailed)
+}

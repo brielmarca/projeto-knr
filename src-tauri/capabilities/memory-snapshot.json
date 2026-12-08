@@ -4,5 +4,8 @@
   "description": "Allow the local main window to collect a read-only CPU, GPU, memory, and system-drive storage snapshot.",
   "local": true,
   "windows": ["main"],
-  "permissions": ["allow-collect-system-snapshot"]
+  "permissions": [
+    "allow-collect-system-snapshot",
+    "allow-collect-service-candidates"
+  ]
 }

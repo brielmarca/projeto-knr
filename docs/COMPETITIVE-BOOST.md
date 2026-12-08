@@ -9,3 +9,5 @@ Service candidates are opt-in: Fax, MapsBroker, RetailDemo, Spooler and WSearch.
 - Windows VM testing required. Measure background CPU, RAM and frametime before and after; never invent FPS gains.
 ## Current status
 Frontend preview, static wallpaper download and safety policy only. Native apply disabled.
+
+Native read-only inventory now queries the five fixed service names through Windows SCM, using query-status rights only. Browser and unsupported/error states remain unverified. No service mutation or dependency check has been enabled.

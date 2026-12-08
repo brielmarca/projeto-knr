@@ -4,6 +4,8 @@ use chrono::{DateTime, SecondsFormat, Utc};
 use serde::Serialize;
 use std::fmt;
 
+pub mod services;
+
 mod storage;
 pub use storage::StorageSnapshot;
 mod gpu;

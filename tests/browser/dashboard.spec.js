@@ -149,3 +149,17 @@ test("Flaivor Glass uses a light translucent theme in production", async ({
     "unavailable",
   );
 });
+
+test("approved FB logo is loaded in both app pages", async ({ page }) => {
+  for (const url of ["/", "http://127.0.0.1:4173/code.html"]) {
+    await page.goto(url);
+    const logo = page.locator(".brand-mark img");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute("src", "/flaivor-logo.webp");
+    await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBe(192);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      "/flaivor-logo.webp",
+    );
+  }
+});

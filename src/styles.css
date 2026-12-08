@@ -1119,3 +1119,38 @@ dialog::backdrop {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Approved FB monogram and restrained violet accents. */
+.brand-mark {
+  overflow: hidden;
+  background: #050307;
+  border: 1px solid #43216b;
+  box-shadow: 0 2px 8px rgb(92 38 168 / 0.16);
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.brand strong {
+  color: #301449;
+}
+.button-primary,
+.mode-switch button[aria-pressed="true"] {
+  background: #5121a1;
+  border-color: #5121a1;
+  color: #ffffff;
+}
+.button-primary:hover:not(:disabled) {
+  background: #401781;
+  border-color: #401781;
+}
+.arc-active,
+.modules-panel .section-header .icon {
+  stroke: #7b35c8;
+  color: #6630ac;
+}
+:focus-visible {
+  outline-color: #6534ac;
+}

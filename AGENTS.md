@@ -26,3 +26,5 @@
 
 ## Flaivor Glass visual direction
 - User-approved light theme: white translucent surfaces, subtle cool neutral depth, restrained glass blur, rounded cards, high contrast, accessible focus, and reduced-motion/transparency support. Do not revert to dark styling or use heavy animated effects. Preserve truthful telemetry, controls and layout.
+
+- The approved first purple FB monogram is `public/flaivor-logo.webp`; preserve this artwork, not the previous bolt icon. Use its violet accents on the white glass UI. Do not generate or substitute another logo.

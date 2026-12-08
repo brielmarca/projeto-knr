@@ -1,3 +1,4 @@
+<p align="center"><img src="public/flaivor-logo.webp" width="128" alt="Flaivor Boost FB logo" /></p>
 <h1 align="center">Flaivor Boost</h1>
 
 <p align="center">

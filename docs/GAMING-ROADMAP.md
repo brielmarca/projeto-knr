@@ -1,4 +1,4 @@
-# Flavor Boost — competitive gaming roadmap
+# Flaivor Boost — competitive gaming roadmap
 
 Status: **design only** except the read-only name-match candidate detection described below. No optimizer, network relay, route steering, live FPS measurement, anticheat integration, or game-specific automation is implemented by this document.
 

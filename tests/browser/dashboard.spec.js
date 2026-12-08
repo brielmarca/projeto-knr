@@ -110,7 +110,7 @@ test("search escapes input, returns empty state, and dialog is keyboard accessib
   await trigger.focus();
   await page.keyboard.press("Enter");
   await expect(
-    page.getByRole("heading", { name: "Search Flavor Boost", exact: true }),
+    page.getByRole("heading", { name: "Search Flaivor Boost", exact: true }),
   ).toBeVisible();
   await page.getByRole("searchbox").fill("<img src=x onerror=alert(1)>");
   await expect(
@@ -122,12 +122,12 @@ test("search escapes input, returns empty state, and dialog is keyboard accessib
   await expect(trigger).toBeFocused();
 });
 
-test("Flavor Boost brand is visible in the dashboard and browser title", async ({
+test("Flaivor Boost brand is visible in the dashboard and browser title", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Flavor Boost — System dashboard");
+  await expect(page).toHaveTitle("Flaivor Boost — System dashboard");
   await expect(
-    page.getByRole("link", { name: "Flavor Boost home" }),
+    page.getByRole("link", { name: "Flaivor Boost home" }),
   ).toBeVisible();
 });

@@ -78,7 +78,7 @@ export function gameDetectionContent(state, identityEvidence = null) {
   const games = detectGameDetails(state, identityEvidence);
   return `<p class="games-intro">${e(intro(state, games))}</p>
     <ul class="games-grid" aria-label="Supported game detection states" aria-describedby="games-note">${games.map(gameCard).join("")}</ul>
-    <p class="games-note" id="games-note">${icon("shield")}<span>Process names come from a best-effort, one-time snapshot. Presence does not prove identity or that a match is running. Flavor Boost does not open game processes, read protected memory, or alter anticheat settings.</span></p>
+    <p class="games-note" id="games-note">${icon("shield")}<span>Process names come from a best-effort, one-time snapshot. Presence does not prove identity or that a match is running. Flaivor Boost does not open game processes, read protected memory, or alter anticheat settings.</span></p>
     <p class="sr-only" id="game-detection-status" role="status" aria-live="polite">${e(summary(games))}</p>`;
 }
 

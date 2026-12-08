@@ -20,3 +20,6 @@
 - Make the smallest coherent change. Keep secrets, local runtime data, and generated artifacts out of Git; respect `.gitignore`.
 - Use Node.js 22.12+ and `npm ci` for installation. `npm run check` covers formatting, lint, types, Node tests, and production build; use `npm run test:e2e` for browser behavior/layout changes (Chromium required). Add desktop verification when touching Tauri. Run relevant checks, report blockers honestly, and avoid repeated successful runs without new changes. `npm run format` writes broadly; prefer formatting only touched files.
 - One scoped task per session. When complete, summarize changes and verification, stop, and print `NEW SESSION SAFE`. If blocked or incomplete, state what remains rather than claiming completion.
+
+## Product branding
+- The exact public product name is **Flaivor Boost** (with i). Never use the old misspelling. Preserve internal package names, bundle identifier, executable identity and GitHub artifact names unless separately approved.

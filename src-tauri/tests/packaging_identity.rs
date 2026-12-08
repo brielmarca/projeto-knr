@@ -10,13 +10,13 @@ fn desktop_brand_keeps_stable_packaging_identifiers() {
         .find(|window| window["label"] == "main")
         .expect("missing main window");
 
-    assert_eq!(config["productName"], "Flavor Boost");
-    assert_eq!(main["title"], "Flavor Boost");
+    assert_eq!(config["productName"], "Flaivor Boost");
+    assert_eq!(main["title"], "Flaivor Boost");
     assert!(config["bundle"]["shortDescription"]
         .as_str()
         .unwrap()
-        .contains("Flavor Boost"));
-    assert!(env!("CARGO_PKG_DESCRIPTION").contains("Flavor Boost"));
+        .contains("Flaivor Boost"));
+    assert!(env!("CARGO_PKG_DESCRIPTION").contains("Flaivor Boost"));
 
     assert_eq!(env!("CARGO_PKG_NAME"), "krz-boost");
     assert_eq!(config["mainBinaryName"], "krz-boost");

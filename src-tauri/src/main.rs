@@ -9,7 +9,7 @@ fn builder<R: tauri::Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
 fn main() {
     builder(tauri::Builder::default())
         .run(tauri::generate_context!())
-        .expect("error while running Flavor Boost");
+        .expect("error while running Flaivor Boost");
 }
 
 #[cfg(test)]

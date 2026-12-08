@@ -44,7 +44,7 @@ export function appShell(state) {
         ${gameDetectionPanel(state)}
       </div>
     </main>
-    <footer><span>Profile: <strong>Balanced Performance</strong></span><span>Windows System Restore: <strong>${e(state.restore)}</strong></span><span class="footer-source">${e(state.memoryTelemetry ? telemetryLabel(state) : mock ? "Development preview · Mock data" : "Windows engine not connected")}</span></footer>
+    <footer><span>Profile: <strong id="selected-boost-profile">Daily &amp; Work · review only</strong></span><span>Windows System Restore: <strong>${e(state.restore)}</strong></span><span class="footer-source">${e(state.memoryTelemetry ? telemetryLabel(state) : mock ? "Development preview · Mock data" : "Windows engine not connected")}</span></footer>
     <dialog id="utility-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><h2 id="dialog-title"></h2><button class="icon-button" id="close-dialog" aria-label="Close dialog">${icon("close")}</button></div><div id="dialog-content"></div></dialog>`;
 }
 

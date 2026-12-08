@@ -2,7 +2,13 @@ import { modules } from "./components/modules.js";
 import { escapeHtml as e, badge } from "./ui.js";
 import { telemetryLabel } from "./data/state.js";
 import { setGlassMode } from "./components/liquid-glass.js";
-import { serviceCandidates, buildServicePreview } from "./data/service-plan.js";
+import { serviceCandidates } from "./data/service-plan.js";
+import {
+  boostProfiles,
+  extremeOptions,
+  getBoostProfile,
+  buildProfilePreview,
+} from "./data/boost-profiles.js";
 import { collectServiceInventory } from "./data/service-ipc.js";
 
 /** @param {import('./data/state.js').DashboardState} state */
@@ -75,56 +81,143 @@ export function bindInteractions(state) {
   });
 
   function openBoostReview() {
-    const candidates = serviceCandidates
-      .map(
-        (service) =>
-          '<label class="boost-service"><input type="checkbox" value="' +
-          e(service.id) +
-          '"><span><strong>' +
-          e(service.name) +
-          "</strong><small>" +
-          e(service.condition) +
-          " " +
-          e(service.impact) +
-          '</small><small data-service-state="' +
-          e(service.id) +
-          '">Status: unverified</small></span></label>',
-      )
-      .join("");
     openDialog(
-      "Competitive Boost",
-      '<div class="boost-review"><img class="boost-wallpaper" src="/flaivor-wallpaper.jpg" alt="Flaivor Boost purple desktop wallpaper preview"><a class="button" href="/flaivor-wallpaper.jpg" download="Flaivor-Boost-1920x1080.jpg">Download wallpaper</a><p class="dialog-note">Set the wallpaper manually in Windows Personalization. Automatic application and restoration are not connected yet.</p><h3>Optional background services</h3><p>Choose only features you do not use. No service is selected by default. Service status is read only; feature usage and dependencies are not assessed.</p><fieldset class="boost-review"><legend>Review candidates</legend>' +
-        candidates +
-        '</fieldset><p id="boost-plan-count" role="status">0 services selected for review.</p><p class="dialog-note">Native service control is not connected. No changes to Windows, antivirus, updates, drivers, networking or anti-cheat are performed.</p><button class="button" disabled aria-describedby="boost-plan-count">Apply competitive boost</button></div>',
+      "Boost profiles",
+      '<div class="boost-review"><fieldset class="boost-review"><legend>Choose how you use this PC</legend><div class="profile-grid">' +
+        boostProfiles
+          .map(
+            (p) =>
+              '<label class="boost-service profile-choice"><input type="radio" name="boost-profile" value="' +
+              e(p.id) +
+              '"' +
+              (p.id === "daily" ? " checked" : "") +
+              "><span><strong>" +
+              e(p.name) +
+              "</strong><small>" +
+              e(p.summary) +
+              "</small></span></label>",
+          )
+          .join("") +
+        '</div></fieldset><div id="profile-details" class="boost-review"></div><img class="boost-wallpaper" src="/flaivor-wallpaper.jpg" alt="Flaivor Boost purple desktop wallpaper preview"><a class="button" href="/flaivor-wallpaper.jpg" download="Flaivor-Boost-1920x1080.jpg">Download wallpaper</a><p class="dialog-note">Wallpaper application is manual. This is a review-only plan; no Windows changes have been applied.</p></div>',
     );
-    const count = content.querySelector("#boost-plan-count");
-    const statusNodes = Array.from(
-      content.querySelectorAll("[data-service-state]"),
+    const details = /** @type {HTMLElement} */ (
+      content.querySelector("#profile-details")
     );
-    void collectServiceInventory().then((inventory) => {
-      for (const node of statusNodes) {
-        if (!node.isConnected) continue;
-        const id = node.getAttribute("data-service-state") ?? "";
-        const observed = inventory?.get(id);
+    /** @type {Map<string,string> | null} */
+    let inventory = null;
+    let current = getBoostProfile("daily");
+    /** @type {boolean} */
+    let loaded = false;
+    function renderStatus() {
+      for (const node of details.querySelectorAll("[data-service-state]")) {
+        const observed = inventory?.get(
+          node.getAttribute("data-service-state") ?? "",
+        );
         node.textContent =
           "Status: " +
           (observed
             ? observed.replaceAll("_", " ")
-            : "unverified (Windows inventory unavailable)");
+            : loaded
+              ? "unverified (Windows inventory unavailable)"
+              : "checking…");
       }
-    });
-    content.querySelectorAll("input[type=checkbox]").forEach((input) =>
-      input.addEventListener("change", () => {
-        const selected = Array.from(
-          content.querySelectorAll("input:checked"),
-          (item) => /** @type {HTMLInputElement} */ (item).value,
-        );
-        if (count)
-          count.textContent =
-            buildServicePreview(selected).length +
-            " services selected for review. No changes applied.";
+    }
+    function updateSelection() {
+      const services = Array.from(
+        details.querySelectorAll("[data-service-state-choice]:checked"),
+        (node) => /** @type {HTMLInputElement} */ (node).value,
+      );
+      const debloat = Array.from(
+        details.querySelectorAll("[data-debloat]:checked"),
+        (node) => /** @type {HTMLInputElement} */ (node).value,
+      );
+      const consent = /** @type {HTMLInputElement | null} */ (
+        details.querySelector("#extreme-consent")
+      );
+      const confirmed = consent?.checked ?? false;
+      details.querySelectorAll("[data-debloat]").forEach((node) => {
+        const input = /** @type {HTMLInputElement} */ (node);
+        input.disabled = !confirmed;
+        if (!confirmed) input.checked = false;
+      });
+      const plan = buildProfilePreview(
+        current.id,
+        services,
+        debloat,
+        confirmed,
+      );
+      const count = details.querySelector("#boost-plan-count");
+      if (count)
+        count.textContent =
+          plan.services.length +
+          " services selected for review. " +
+          plan.debloat.length +
+          " debloat categories selected. No changes applied.";
+    }
+    function renderProfile() {
+      details.innerHTML =
+        "<h3>" +
+        e(current.name) +
+        "</h3><p>" +
+        e(current.summary) +
+        '</p><div class="profile-policy"><div><strong>Preserve</strong><ul>' +
+        current.preserve.map((x) => "<li>" + e(x) + "</li>").join("") +
+        "</ul></div><div><strong>Review for optimization</strong><ul>" +
+        current.review.map((x) => "<li>" + e(x) + "</li>").join("") +
+        '</ul></div></div><fieldset class="boost-review"><legend>Optional background services</legend><p>Select only features you do not use. Running state alone does not establish that a service is safe to stop.</p>' +
+        serviceCandidates
+          .filter((s) => current.serviceIds.includes(s.id))
+          .map(
+            (s) =>
+              '<label class="boost-service"><input type="checkbox" data-service-state-choice value="' +
+              e(s.id) +
+              '"><span><strong>' +
+              e(s.name) +
+              "</strong><small>" +
+              e(s.condition) +
+              " " +
+              e(s.impact) +
+              '</small><small data-service-state="' +
+              e(s.id) +
+              '">Status: checking…</small></span></label>',
+          )
+          .join("") +
+        "</fieldset>" +
+        (current.extreme
+          ? '<fieldset class="boost-review extreme-review"><legend>Extreme debloat — optional removal review</legend><p>Designed for a dedicated gaming PC, not work or study. Office removal can require manual reinstallation and may not be reversible with System Restore. Back up files, settings and license information before proceeding. No blanket Microsoft package removal.</p><label class="boost-service"><input id="extreme-consent" type="checkbox"><span><strong>I understand the loss of functionality and want to review these removals.</strong></span></label>' +
+            extremeOptions
+              .map(
+                (a) =>
+                  '<label class="boost-service"><input type="checkbox" data-debloat value="' +
+                  e(a.id) +
+                  '" disabled><span><strong>' +
+                  e(a.name) +
+                  "</strong><small>" +
+                  e(a.impact) +
+                  "</small></span></label>",
+              )
+              .join("") +
+            "</fieldset>"
+          : "") +
+        '<p id="boost-plan-count" role="status"></p><p class="dialog-note">Service inventory is read only. Installed app identity, dependencies, consent and restoration must be validated before changes can be enabled.</p><button class="button button-primary" disabled aria-describedby="boost-plan-count">Apply selected profile</button>';
+      renderStatus();
+      updateSelection();
+    }
+    content.querySelectorAll('input[name="boost-profile"]').forEach((node) =>
+      node.addEventListener("change", () => {
+        current = getBoostProfile(/** @type {HTMLInputElement} */ (node).value);
+        renderProfile();
+        const label = document.querySelector("#selected-boost-profile");
+        if (label) label.textContent = current.name + " · review only";
       }),
     );
+    details.addEventListener("change", updateSelection);
+    renderProfile();
+    void collectServiceInventory().then((result) => {
+      inventory = result;
+      loaded = true;
+      if (details.isConnected) renderStatus();
+    });
   }
   document
     .querySelector("#boost-review")

@@ -171,15 +171,15 @@ test("competitive boost reviews services without changing Windows", async ({
   await page.getByRole("button", { name: "Review Boost" }).click();
   const dialog = page.getByRole("dialog");
   await expect(
-    dialog.getByRole("heading", { name: "Competitive Boost" }),
+    dialog.getByRole("heading", { name: "Boost profiles" }),
   ).toBeVisible();
   await expect(dialog.getByRole("checkbox", { checked: true })).toHaveCount(0);
   await dialog.getByRole("checkbox", { name: /Fax/ }).check();
   await expect(dialog.getByRole("status")).toHaveText(
-    "1 services selected for review. No changes applied.",
+    "1 services selected for review. 0 debloat categories selected. No changes applied.",
   );
   await expect(
-    dialog.getByRole("button", { name: "Apply competitive boost" }),
+    dialog.getByRole("button", { name: "Apply selected profile" }),
   ).toBeDisabled();
   await expect(
     dialog.getByRole("link", { name: "Download wallpaper" }),
@@ -222,4 +222,40 @@ test("forced colors disables refraction", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/");
   await expect(page.locator(".topbar")).toHaveCSS("backdrop-filter", "none");
+});
+
+test("workload profiles isolate deep debloat and clear consent on switching", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Review Boost" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("radio", { name: /Daily & Work/ }),
+  ).toBeChecked();
+  await expect(
+    dialog.getByRole("checkbox", { name: /Microsoft 365 \/ Office/ }),
+  ).toHaveCount(0);
+  await dialog.getByRole("radio", { name: /Competitive Extreme/ }).check();
+  const office = dialog.getByRole("checkbox", {
+    name: /Microsoft 365 \/ Office/,
+  });
+  await expect(office).toBeDisabled();
+  await dialog.getByRole("checkbox", { name: /I understand the loss/ }).check();
+  await office.check();
+  await expect(dialog.getByRole("status")).toContainText(
+    "1 debloat categories selected",
+  );
+  await expect(
+    dialog.getByRole("button", { name: "Apply selected profile" }),
+  ).toBeDisabled();
+  await dialog.getByRole("radio", { name: /Story & RPG/ }).check();
+  await expect(office).toHaveCount(0);
+  await dialog.getByRole("radio", { name: /Online & Co-op/ }).check();
+  await expect(
+    dialog.getByText("Voice chat and controllers", { exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole("radio", { name: /Competitive Extreme/ }).check();
+  await expect(office).not.toBeChecked();
+  await expect(office).toBeDisabled();
 });

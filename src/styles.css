@@ -1205,3 +1205,50 @@ dialog::backdrop {
   max-height: 85vh;
   overflow: auto;
 }
+
+.profile-grid,
+.profile-policy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.profile-choice:has(input:checked) {
+  border-color: #7c35c9;
+  box-shadow: inset 0 0 0 1px #7c35c9;
+}
+.profile-policy > div {
+  padding: 12px;
+  border: 1px solid #e2d6ef;
+  border-radius: 12px;
+  background: #faf7ff;
+  font-size: 13px;
+}
+.profile-policy ul {
+  padding-inline-start: 18px;
+  margin-block: 6px 0;
+  list-style: disc;
+  color: var(--text-secondary);
+}
+.extreme-review {
+  border: 1px solid #b895da;
+  border-radius: 12px;
+  padding: 12px;
+}
+.extreme-review legend {
+  font-weight: 600;
+  color: #5121a1;
+}
+#utility-dialog:has(.profile-grid) {
+  width: min(760px, calc(100vw - 32px));
+}
+@media (max-width: 600px) {
+  .profile-grid,
+  .profile-policy {
+    grid-template-columns: 1fr;
+  }
+}
+@media (forced-colors: active) {
+  .profile-choice:has(input:checked) {
+    outline: 2px solid Highlight;
+  }
+}

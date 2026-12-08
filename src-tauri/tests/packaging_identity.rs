@@ -1,0 +1,24 @@
+use serde_json::Value;
+
+#[test]
+fn desktop_brand_keeps_stable_packaging_identifiers() {
+    let config: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+    let main = config["app"]["windows"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|window| window["label"] == "main")
+        .expect("missing main window");
+
+    assert_eq!(config["productName"], "Flavor Boost");
+    assert_eq!(main["title"], "Flavor Boost");
+    assert!(config["bundle"]["shortDescription"]
+        .as_str()
+        .unwrap()
+        .contains("Flavor Boost"));
+    assert!(env!("CARGO_PKG_DESCRIPTION").contains("Flavor Boost"));
+
+    assert_eq!(env!("CARGO_PKG_NAME"), "krz-boost");
+    assert_eq!(config["mainBinaryName"], "krz-boost");
+    assert_eq!(config["identifier"], "app.krz.boost");
+}

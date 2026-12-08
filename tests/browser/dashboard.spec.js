@@ -109,6 +109,9 @@ test("search escapes input, returns empty state, and dialog is keyboard accessib
   });
   await trigger.focus();
   await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "Search Flavor Boost", exact: true }),
+  ).toBeVisible();
   await page.getByRole("searchbox").fill("<img src=x onerror=alert(1)>");
   await expect(
     page.getByText("No matching modules. Try “cache” or “power”."),

@@ -1,7 +1,7 @@
 [package]
 name = "krz-boost"
 version = "0.1.0"
-description = "KRZ Boost desktop shell"
+description = "Flavor Boost desktop shell"
 edition = "2021"
 rust-version = "1.77.2"
 

@@ -88,7 +88,7 @@ export function bindInteractions(state) {
 
   function openSearch() {
     openDialog(
-      "Search KRZ Boost",
+      "Search Flavor Boost",
       '<label class="field-label">Find an optimization module<input type="search" id="module-search" placeholder="Search cache, services, gaming…" autocomplete="off" maxlength="100" /></label><div class="search-results" id="search-results"></div><p class="sr-only" role="status" id="search-count"></p>',
     );
     const input = /** @type {HTMLInputElement} */ (

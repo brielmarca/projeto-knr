@@ -971,3 +971,151 @@
     background: CanvasText;
   }
 }
+
+/* Flaivor Glass: light, translucent surfaces with restrained compositing. */
+body {
+  background-color: #edf1f6;
+  background-image:
+    radial-gradient(ellipse at 9% 0%, #ffffff 0%, transparent 48%),
+    radial-gradient(ellipse at 95% 14%, #dce8f6 0%, transparent 52%);
+  background-repeat: no-repeat;
+  font-family: Inter, "Segoe UI Variable", "Segoe UI", sans-serif;
+}
+.card {
+  background: rgb(255 255 255 / 0.83);
+  border: 1px solid rgb(255 255 255 / 0.98);
+  box-shadow:
+    0 12px 34px rgb(45 65 95 / 0.07),
+    0 1px 3px rgb(45 65 95 / 0.06),
+    inset 0 1px 0 #ffffff;
+}
+.topbar {
+  background: rgb(255 255 255 / 0.91);
+  border-bottom-color: #d9e0e9;
+  box-shadow: 0 4px 18px rgb(45 65 95 / 0.045);
+}
+@supports (backdrop-filter: blur(12px)) {
+  .topbar {
+    backdrop-filter: blur(12px) saturate(125%);
+  }
+  dialog {
+    backdrop-filter: blur(12px);
+  }
+}
+.brand-mark {
+  background: #ffffff;
+  border-color: #dce3ed;
+  border-radius: 11px;
+}
+nav a[aria-current] {
+  background: #e7edf5;
+  border-radius: 12px;
+}
+nav a[aria-current]::after {
+  height: 0;
+}
+.hardware-strip {
+  background: transparent;
+  border-bottom-color: transparent;
+  padding-top: 16px;
+}
+.hardware-metric {
+  border-radius: 16px;
+}
+.hero {
+  background: rgb(255 255 255 / 0.88);
+}
+h1 {
+  letter-spacing: -0.045em;
+}
+.button {
+  border-radius: 13px;
+  background: #ffffff;
+}
+.button-primary,
+.mode-switch button[aria-pressed="true"] {
+  background: #1f2b3d;
+  border-color: #1f2b3d;
+  color: #ffffff;
+}
+.button-primary:hover:not(:disabled) {
+  background: #34445d;
+  border-color: #34445d;
+}
+::selection {
+  background: #1f2b3d;
+  color: #ffffff;
+}
+.badge {
+  border-radius: 999px;
+  background: #f3f6fa;
+}
+.mode-switch {
+  background: #edf1f6;
+  border-color: #d6deea;
+}
+.impact-grid,
+.benchmark,
+.optimization-card,
+.game-card {
+  background: #f5f7fb;
+  border-color: #dce3ed;
+  border-radius: 16px;
+}
+.optimization-card:hover,
+.optimization-card:target {
+  border-color: #a8b7ca;
+}
+.orb-core {
+  background: #ffffff;
+  box-shadow:
+    0 8px 26px rgb(45 65 95 / 0.1),
+    inset 0 0 0 5px #f4f7fb;
+}
+.orb-callout {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgb(45 65 95 / 0.08);
+}
+.track {
+  stroke: #e3e9f2;
+}
+.calibration,
+.crosshair {
+  stroke: #d1dae6;
+}
+footer {
+  background: rgb(255 255 255 / 0.8);
+}
+dialog {
+  background: #ffffff;
+  border: 1px solid #dce3ed;
+  box-shadow: 0 24px 70px rgb(26 42 66 / 0.2);
+}
+dialog::backdrop {
+  background: rgb(37 51 72 / 0.28);
+}
+:focus-visible {
+  outline-color: #285a9e;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card,
+  .hero,
+  .topbar,
+  footer,
+  dialog {
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+  body {
+    background-image: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

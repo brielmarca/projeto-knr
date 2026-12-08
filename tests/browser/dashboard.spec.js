@@ -131,3 +131,21 @@ test("Flaivor Boost brand is visible in the dashboard and browser title", async 
     page.getByRole("link", { name: "Flaivor Boost home" }),
   ).toBeVisible();
 });
+
+test("Flaivor Glass uses a light translucent theme in production", async ({
+  page,
+}) => {
+  await page.goto("http://127.0.0.1:4173/");
+  const theme = await page.locator(".hero").evaluate((element) => ({
+    scheme: getComputedStyle(document.documentElement).colorScheme,
+    surface: getComputedStyle(element).backgroundColor,
+    radius: parseFloat(getComputedStyle(element).borderTopLeftRadius),
+  }));
+  expect(theme.scheme).toBe("light");
+  expect(theme.surface).toBe("rgba(255, 255, 255, 0.88)");
+  expect(theme.radius).toBeGreaterThanOrEqual(20);
+  await expect(page.locator("#app")).toHaveAttribute(
+    "data-source",
+    "unavailable",
+  );
+});

@@ -155,11 +155,38 @@ test("approved FB logo is loaded in both app pages", async ({ page }) => {
     await page.goto(url);
     const logo = page.locator(".brand-mark img");
     await expect(logo).toBeVisible();
-    await expect(logo).toHaveAttribute("src", "/flaivor-logo.webp");
+    await expect(logo).toHaveAttribute("src", "/flaivor-logo-transparent.png");
     await expect.poll(() => logo.evaluate((img) => img.naturalWidth)).toBe(192);
     await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
       "href",
-      "/flaivor-logo.webp",
+      "/flaivor-logo-transparent.png",
     );
   }
+});
+
+test("competitive boost reviews services without changing Windows", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Review Boost" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(
+    dialog.getByRole("heading", { name: "Competitive Boost" }),
+  ).toBeVisible();
+  await expect(dialog.getByRole("checkbox", { checked: true })).toHaveCount(0);
+  await dialog.getByRole("checkbox", { name: /Fax/ }).check();
+  await expect(dialog.getByRole("status")).toHaveText(
+    "1 services selected for review. No changes applied.",
+  );
+  await expect(
+    dialog.getByRole("button", { name: "Apply competitive boost" }),
+  ).toBeDisabled();
+  await expect(
+    dialog.getByRole("link", { name: "Download wallpaper" }),
+  ).toHaveAttribute("href", "/flaivor-wallpaper.jpg");
+  await expect(dialog.locator(".boost-wallpaper")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("button", { name: "Review Boost" }),
+  ).toBeFocused();
 });

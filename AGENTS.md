@@ -28,3 +28,5 @@
 - User-approved light theme: white translucent surfaces, subtle cool neutral depth, restrained glass blur, rounded cards, high contrast, accessible focus, and reduced-motion/transparency support. Do not revert to dark styling or use heavy animated effects. Preserve truthful telemetry, controls and layout.
 
 - The approved first purple FB monogram is `public/flaivor-logo.webp`; preserve this artwork, not the previous bolt icon. Use its violet accents on the white glass UI. Do not generate or substitute another logo.
+
+- Preserve the original FB artwork and its transparent derivative public/flaivor-logo-transparent.png. Use lavender/violet glass surfaces. Competitive Boost remains preview-only until native execution and rollback have been verified on Windows.

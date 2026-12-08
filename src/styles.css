@@ -974,10 +974,10 @@
 
 /* Flaivor Glass: light, translucent surfaces with restrained compositing. */
 body {
-  background-color: #edf1f6;
+  background-color: #f1edf8;
   background-image:
     radial-gradient(ellipse at 9% 0%, #ffffff 0%, transparent 48%),
-    radial-gradient(ellipse at 95% 14%, #dce8f6 0%, transparent 52%);
+    radial-gradient(ellipse at 95% 14%, #e6d5fa 0%, transparent 52%);
   background-repeat: no-repeat;
   font-family: Inter, "Segoe UI Variable", "Segoe UI", sans-serif;
 }
@@ -1004,11 +1004,11 @@ body {
 }
 .brand-mark {
   background: #ffffff;
-  border-color: #dce3ed;
+  border-color: #e2d6ef;
   border-radius: 11px;
 }
 nav a[aria-current] {
-  background: #e7edf5;
+  background: #ece3f9;
   border-radius: 12px;
 }
 nav a[aria-current]::after {
@@ -1048,18 +1048,18 @@ h1 {
 }
 .badge {
   border-radius: 999px;
-  background: #f3f6fa;
+  background: #f5effc;
 }
 .mode-switch {
-  background: #edf1f6;
-  border-color: #d6deea;
+  background: #f1edf8;
+  border-color: #ddcfee;
 }
 .impact-grid,
 .benchmark,
 .optimization-card,
 .game-card {
-  background: #f5f7fb;
-  border-color: #dce3ed;
+  background: #f8f4fc;
+  border-color: #e2d6ef;
   border-radius: 16px;
 }
 .optimization-card:hover,
@@ -1078,18 +1078,18 @@ h1 {
   box-shadow: 0 3px 12px rgb(45 65 95 / 0.08);
 }
 .track {
-  stroke: #e3e9f2;
+  stroke: #e9dff4;
 }
 .calibration,
 .crosshair {
-  stroke: #d1dae6;
+  stroke: #d9c9eb;
 }
 footer {
   background: rgb(255 255 255 / 0.8);
 }
 dialog {
   background: #ffffff;
-  border: 1px solid #dce3ed;
+  border: 1px solid #e2d6ef;
   box-shadow: 0 24px 70px rgb(26 42 66 / 0.2);
 }
 dialog::backdrop {
@@ -1153,4 +1153,55 @@ dialog::backdrop {
 }
 :focus-visible {
   outline-color: #6534ac;
+}
+
+.brand-mark {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  width: 38px;
+  height: 38px;
+}
+.boost-review {
+  display: grid;
+  gap: 12px;
+}
+.boost-wallpaper {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid #e2d6ef;
+}
+.boost-service {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  padding: 11px;
+  border: 1px solid #e2d6ef;
+  border-radius: 12px;
+  background: #faf7ff;
+}
+.boost-service input {
+  accent-color: #5121a1;
+  margin-top: 4px;
+}
+.boost-service strong {
+  display: block;
+  font-size: 13px;
+}
+.boost-service small {
+  display: block;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.boost-review .button {
+  text-align: center;
+  justify-content: center;
+}
+#utility-dialog {
+  max-height: 85vh;
+  overflow: auto;
 }

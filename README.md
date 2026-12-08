@@ -2,7 +2,7 @@
 <h1 align="center">Flaivor Boost</h1>
 
 <p align="center">
-  <strong>Dark, accessible Windows performance dashboard — polished frontend and desktop shell, honest about what is not built yet.</strong>
+  <strong>Violet glass Windows performance dashboard — polished frontend and desktop shell, honest about what is not built yet.</strong>
 </p>
 
 <p align="center">
@@ -243,3 +243,6 @@ Ordered priorities, not committed dates:
 No `LICENSE` file has been published yet; until one is added, all rights are reserved by the author.
 
 Questions, feedback, or bug reports: open an issue at [github.com/brielmarca/projeto-knr/issues](https://github.com/brielmarca/projeto-knr/issues).
+
+### Competitive Boost preview
+Opt-in service candidates and a static 1920×1080 wallpaper for manual installation. No Windows services are detected or stopped and no wallpaper is automatically applied yet.

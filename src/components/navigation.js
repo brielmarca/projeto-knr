@@ -4,7 +4,7 @@ import { connectionLabel } from "../data/state.js";
 /** @param {import('../data/state.js').DashboardState} state */
 export function topNavigation(state) {
   return `<header class="topbar">
-    <a class="brand" href="#home" aria-label="Flaivor Boost home"><span class="brand-mark"><img src="/flaivor-logo.webp" width="32" height="32" alt="" /></span><strong>Flaivor</strong><span>Boost</span></a>
+    <a class="brand" href="#home" aria-label="Flaivor Boost home"><span class="brand-mark"><img src="/flaivor-logo-transparent.png" width="38" height="38" alt="" /></span><strong>Flaivor</strong><span>Boost</span></a>
     <nav aria-label="Main navigation">
       <a href="#home" aria-current="page">Home</a>
       <a href="#modules">Optimize</a>

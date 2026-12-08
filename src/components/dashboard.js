@@ -24,7 +24,7 @@ export function appShell(state) {
             </div>
             <div><h1 id="hero-title">Your PC can perform better.</h1><p class="hero-description">Understand what’s holding your PC back. Review focused optimizations and stay in control of every change.</p></div>
             <div class="impact-grid">${["Frametime lows", "Reclaimable cache", "Background memory"].map((label, i) => `<div><span>${label}</span><strong>${e(state.impacts[i])}</strong><small>${mock ? ["Example benchmark delta", "Example cache estimate", "Example memory reduction"][i] : "Analysis required"}</small></div>`).join("")}</div>
-            <div class="hero-actions"><button class="button button-primary" id="analyze">${icon("radar")}<span>Analyze my PC</span></button><button class="button" id="custom-optimize">${icon("settings")}Custom Optimize</button><span class="restore-hint">${icon("shield")}Restore point ${mock ? "preview" : "not verified"}</span></div>
+            <div class="hero-actions"><button class="button button-primary" id="analyze">${icon("radar")}<span>Analyze my PC</span></button><button class="button" id="boost-review">Review Boost</button><button class="button" id="custom-optimize">${icon("settings")}Custom Optimize</button><span class="restore-hint">${icon("shield")}Restore point ${mock ? "preview" : "not verified"}</span></div>
             <p class="feedback" id="analysis-feedback" role="status" aria-live="polite">${mock ? "Preview only. No Windows settings will be changed." : "Connect the Windows engine to enable diagnostics."}</p>
           </div>
           <div class="orb-column">${systemOrb(state)}</div>

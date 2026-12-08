@@ -1,6 +1,7 @@
 import { modules } from "./components/modules.js";
 import { escapeHtml as e, badge } from "./ui.js";
 import { telemetryLabel } from "./data/state.js";
+import { serviceCandidates, buildServicePreview } from "./data/service-plan.js";
 
 /** @param {import('./data/state.js').DashboardState} state */
 export function bindInteractions(state) {
@@ -71,8 +72,47 @@ export function bindInteractions(state) {
     )?.focus({ preventScroll: true });
   });
 
+  function openBoostReview() {
+    const candidates = serviceCandidates
+      .map(
+        (service) =>
+          '<label class="boost-service"><input type="checkbox" value="' +
+          e(service.id) +
+          '"><span><strong>' +
+          e(service.name) +
+          "</strong><small>" +
+          e(service.condition) +
+          " " +
+          e(service.impact) +
+          "</small></span></label>",
+      )
+      .join("");
+    openDialog(
+      "Competitive Boost",
+      '<div class="boost-review"><img class="boost-wallpaper" src="/flaivor-wallpaper.jpg" alt="Flaivor Boost purple desktop wallpaper preview"><a class="button" href="/flaivor-wallpaper.jpg" download="Flaivor-Boost-1920x1080.jpg">Download wallpaper</a><p class="dialog-note">Set the wallpaper manually in Windows Personalization. Automatic application and restoration are not connected yet.</p><h3>Optional background services</h3><p>Choose only features you do not use. No service is selected by default. These are candidates, not detected services.</p><fieldset class="boost-review"><legend>Review candidates</legend>' +
+        candidates +
+        '</fieldset><p id="boost-plan-count" role="status">0 services selected for review.</p><p class="dialog-note">Native service control is not connected. No changes to Windows, antivirus, updates, drivers, networking or anti-cheat are performed.</p><button class="button" disabled aria-describedby="boost-plan-count">Apply competitive boost</button></div>',
+    );
+    const count = content.querySelector("#boost-plan-count");
+    content.querySelectorAll("input[type=checkbox]").forEach((input) =>
+      input.addEventListener("change", () => {
+        const selected = Array.from(
+          content.querySelectorAll("input:checked"),
+          (item) => /** @type {HTMLInputElement} */ (item).value,
+        );
+        if (count)
+          count.textContent =
+            buildServicePreview(selected).length +
+            " services selected for review. No changes applied.";
+      }),
+    );
+  }
+  document
+    .querySelector("#boost-review")
+    ?.addEventListener("click", openBoostReview);
   /** @param {string} id */
   function showModule(id) {
+    if (id === "services") return openBoostReview();
     const module = modules.find((item) => item.id === id);
     if (!module) return;
     openDialog(

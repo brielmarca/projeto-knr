@@ -22,3 +22,23 @@ fn desktop_brand_keeps_stable_packaging_identifiers() {
     assert_eq!(config["mainBinaryName"], "krz-boost");
     assert_eq!(config["identifier"], "app.krz.boost");
 }
+
+#[test]
+fn distribution_uses_embedded_frontend_and_single_nsis_setup() {
+    let config: Value = serde_json::from_str(include_str!("../tauri.conf.json")).unwrap();
+    assert_eq!(config["build"]["frontendDist"], "../dist");
+    assert_eq!(config["bundle"]["targets"], serde_json::json!(["nsis"]));
+    assert_eq!(
+        config["bundle"]["windows"]["nsis"]["installMode"],
+        "currentUser"
+    );
+    assert_eq!(
+        config["bundle"]["windows"]["webviewInstallMode"]["type"],
+        "embedBootstrapper"
+    );
+    assert_eq!(
+        config["bundle"]["windows"]["webviewInstallMode"]["silent"],
+        true
+    );
+    assert_eq!(config["app"]["withGlobalTauri"], false);
+}

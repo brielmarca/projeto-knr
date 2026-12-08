@@ -201,7 +201,7 @@ npm run desktop:build  # builds an NSIS installer (Windows)
 ```
 
 - `desktop:dev` requires Rust and the platform-specific Tauri development prerequisites.
-- `desktop:build` creates an NSIS installer with `currentUser` install mode; The Windows CI workflow builds and verifies a single public `Flaivor-Boost-Setup.exe` artifact. It includes the application assets and an official WebView2 bootstrapper; internet is required only if the runtime is missing. A successful Windows run is required before distribution.
+- `desktop:build` creates an NSIS installer with `currentUser` install mode; The Windows CI workflow builds and verifies a single public `Flaivor Boost Setup.exe` artifact. It includes the application assets and an official WebView2 bootstrapper; internet is required only if the runtime is missing. A successful Windows run is required before distribution.
 - **Configuration:** `VITE_API_URL` is compile-time, public configuration set in the build environment (see `.env.example`). No API client exists yet, so the variable does not change current unavailable behavior; it is never hardcoded into Tauri and never holds secrets. The sole Tauri capability permits read-only snapshot collection from the local main window.
 - **Window:** 1280×800 default, 1000×650 minimum, centered and resizable.
 - **Icon:** approved violet FB monogram.
@@ -248,4 +248,4 @@ Questions, feedback, or bug reports: open an issue at [github.com/brielmarca/pro
 Opt-in service candidates and a static 1920×1080 wallpaper for manual installation. Read-only service status is implemented, but no Windows services are stopped and no wallpaper is automatically applied yet.
 
 ### Installing the Windows beta
-Download the verified `Flaivor-Boost-Setup.exe` (when available), run it, then open Flaivor Boost from the Start menu or its shortcut. It is a native Tauri window, not a website: no Chrome, Node.js, Rust, Git checkout or localhost server is required. Only Microsoft WebView2 may need to be installed automatically by the setup. The internal executable remains `krz-boost.exe` for identity compatibility. Preview installers may be unsigned; verify the source and SHA256 and do not disable SmartScreen. No public release or source license change has been performed. See [Windows release requirements](docs/WINDOWS-RELEASE.md).
+Download the verified `Flaivor Boost Setup.exe` (when available), run it, then open Flaivor Boost from the Start menu or its shortcut. It is a native Tauri window, not a website: no Chrome, Node.js, Rust, Git checkout or localhost server is required. Only Microsoft WebView2 may need to be installed automatically by the setup. The internal executable remains `krz-boost.exe` for identity compatibility. Preview installers may be unsigned; verify the source and SHA256 and do not disable SmartScreen. No public release or source license change has been performed. See [Windows release requirements](docs/WINDOWS-RELEASE.md).

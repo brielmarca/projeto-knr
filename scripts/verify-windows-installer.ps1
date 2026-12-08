@@ -51,7 +51,7 @@ try {
 # Publish only the installer, not raw application binaries or source code.
 $outDir = Join-Path $env:RUNNER_TEMP ("FlaivorArtifact-" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $outDir | Out-Null
-$out = Join-Path $outDir 'Flaivor-Boost-Setup.exe'
+$out = Join-Path $outDir 'Flaivor Boost Setup.exe'
 Copy-Item -LiteralPath $installer -Destination $out
 Get-FileHash -LiteralPath $out -Algorithm SHA256 | Format-List
 Get-AuthenticodeSignature -LiteralPath $out | Select-Object Status, StatusMessage | Format-List

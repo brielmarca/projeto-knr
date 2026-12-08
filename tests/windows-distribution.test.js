@@ -21,9 +21,9 @@ test("Windows delivery gates the single setup file on a native-window smoke test
   const script = read("../scripts/verify-windows-installer.ps1");
   assert.match(ci, /npm run desktop:build/);
   assert.match(ci, /verify-windows-installer\.ps1/);
-  assert.match(ci, /name: Flaivor-Boost-Windows-x64/);
+  assert.match(ci, /name: Flaivor Boost Windows x64/);
   assert.match(ci, /path: \$\{\{ steps\.artifacts\.outputs\.installer \}\}/);
-  assert.match(script, /Flaivor-Boost-Setup\.exe/);
+  assert.match(script, /Flaivor Boost Setup\.exe/);
   assert.match(script, /MainWindowHandle/);
   assert.match(script, /Get-FileHash/);
   assert.match(script, /Get-AuthenticodeSignature/);

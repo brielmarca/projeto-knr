@@ -79,7 +79,7 @@ jobs:
       - name: Upload single Flaivor Boost setup executable
         uses: actions/upload-artifact@v4
         with:
-          name: Flaivor-Boost-Windows-x64
+          name: Flaivor Boost Windows x64
           if-no-files-found: error
           path: ${{ steps.artifacts.outputs.installer }}
 
